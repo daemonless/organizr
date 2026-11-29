@@ -28,7 +28,7 @@ services:
     image: ghcr.io/daemonless/organizr:latest
     container_name: organizr
     restart: unless-stopped
-    
+
     environment:
       - PUID=1000
       - PGID=1000

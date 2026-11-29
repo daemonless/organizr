@@ -41,23 +41,24 @@ if [ ! -f /config/php/php-local.ini ]; then
 date.timezone = ${TZ}
 
 ; Suppress PHP 8.4 deprecation warnings from older libraries
-error_reporting = E_ALL & ~E_DEPRECATED & ~E_STRICT
+error_reporting = E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED
 display_errors = Off
 log_errors = On
 EOF
 fi
 
-# Copy php-local.ini to php conf.d
+# Copy php-local.ini to php conf.d (sorts after 90-organizr.ini)
 cp /config/php/php-local.ini /usr/local/etc/php/php-local.ini 2>/dev/null || true
 
 # Install or update Organizr
+ORGANIZR_UPDATED=0
 if [ ! -f /config/www/organizr/index.php ]; then
     echo "-----------------------"
     echo "| Installing Organizr |"
     echo "-----------------------"
     mkdir -p /config/www/organizr
-    # Try git clone first (allows updates), fallback to pre-baked copy
-    if git clone -b "$BRANCH" https://github.com/causefx/Organizr /config/www/organizr 2>/dev/null; then
+    # Try shallow git clone first (allows updates without full history), fallback to pre-baked copy
+    if git clone -b "$BRANCH" --depth 1 https://github.com/causefx/Organizr /config/www/organizr 2>/dev/null; then
         echo "| Cloned from GitHub  |"
         cd /config/www/organizr
         git config --global --add safe.directory /config/www/organizr
@@ -70,34 +71,64 @@ if [ ! -f /config/www/organizr/index.php ]; then
         echo "ERROR: No Organizr source available!"
         exit 1
     fi
+    ORGANIZR_UPDATED=1
     echo "| Organizr installed  |"
 elif [ -d /config/www/organizr/.git ] && [ "$BRANCH" != "manual" ]; then
-    echo "-----------------------"
-    echo "|  Updating Organizr  |"
-    echo "-----------------------"
     cd /config/www/organizr
     git config --global --add safe.directory /config/www/organizr
-    git fetch
-    git reset --hard origin/"$BRANCH"
-    git checkout "$BRANCH"
-    git pull
-    git rev-parse HEAD > /config/www/organizr/Github.txt
+    FETCH_OPTS="--quiet"
+    [ -f /config/www/organizr/.git/shallow ] && FETCH_OPTS="--quiet --depth 1"
+    if git fetch ${FETCH_OPTS} origin "$BRANCH" 2>/dev/null; then
+        LOCAL_REV=$(git rev-parse HEAD 2>/dev/null || true)
+        REMOTE_REV=$(git rev-parse FETCH_HEAD 2>/dev/null || true)
+        if [ -n "$REMOTE_REV" ] && [ "$LOCAL_REV" != "$REMOTE_REV" ]; then
+            echo "-----------------------"
+            echo "|  Updating Organizr  |"
+            echo "-----------------------"
+            git checkout -f -B "$BRANCH" FETCH_HEAD
+            echo "$REMOTE_REV" > /config/www/organizr/Github.txt
+            ORGANIZR_UPDATED=1
+        else
+            echo "-----------------------"
+            echo "| Organizr up to date |"
+            echo "-----------------------"
+        fi
+    else
+        echo "-----------------------"
+        echo "| Organizr ready      |"
+        echo "-----------------------"
+    fi
 else
     echo "-----------------------"
     echo "| Organizr ready      |"
     echo "-----------------------"
 fi
 
-# Mark as Docker/container install
-echo "$BRANCH" > /config/www/organizr/Docker.txt
+# Mark as Docker/container install (only write when changed)
+if [ ! -f /config/www/organizr/Docker.txt ] || [ "$(cat /config/www/organizr/Docker.txt 2>/dev/null)" != "$BRANCH" ]; then
+    echo "$BRANCH" > /config/www/organizr/Docker.txt
+fi
+
+# Rotate oversized nginx logs on startup (>10 MB, keep 1 previous copy)
+for logfile in /config/log/nginx/access.log /config/log/nginx/error.log; do
+    if [ -f "$logfile" ]; then
+        logsize=$(stat -f %z "$logfile" 2>/dev/null || echo 0)
+        if [ "$logsize" -gt 10485760 ]; then
+            mv -f "$logfile" "${logfile}.1"
+        fi
+    fi
+done
 
 # Pre-create nginx logs so they're bsd-owned, not root (nginx master runs as root)
 touch /config/log/nginx/access.log /config/log/nginx/error.log
 
-# Set permissions
-chown -R bsd:bsd /config /var/log/nginx /var/log
+# Set permissions without dirtying unchanged files on every boot
+find /config \( ! -user bsd -o ! -group bsd \) -exec chown bsd:bsd {} +
+chown -R bsd:bsd /var/log/nginx /var/log
 chmod 755 /config/www
-chmod -R u=rwX,go=rX /config/www/organizr
+if [ "$ORGANIZR_UPDATED" = "1" ]; then
+    chmod -R u=rwX,go=rX /config/www/organizr
+fi
 chmod 644 /usr/local/etc/php-fpm.d/www.conf
 chown -R bsd:bsd /var/tmp/nginx 2>/dev/null || true
 : > /var/log/php-fpm.log
