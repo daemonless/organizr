@@ -1,11 +1,11 @@
 {
-  "generated": "2026-11-25T12:06:30Z",
+  "generated": "2026-11-29T01:05:35Z",
   "image": "organizr",
   "tags": {
     "latest": {
       "app_version": "2026-05-19",
       "arch": "amd64",
-      "generated": "2026-11-25T12:05:51Z",
+      "generated": "2026-11-29T01:05:02Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -417,119 +417,119 @@
               "PHP301"
             ],
             "name": "php84",
-            "version": "8.4.27_2"
+            "version": "8.4.28"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php84-ctype",
-            "version": "8.4.27_2"
+            "version": "8.4.28"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php84-curl",
-            "version": "8.4.27_2"
+            "version": "8.4.28"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php84-fileinfo",
-            "version": "8.4.27_2"
+            "version": "8.4.28"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php84-filter",
-            "version": "8.4.27_2"
+            "version": "8.4.28"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php84-iconv",
-            "version": "8.4.27_2"
+            "version": "8.4.28"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php84-ldap",
-            "version": "8.4.27_2"
+            "version": "8.4.28"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php84-mbstring",
-            "version": "8.4.27_2"
+            "version": "8.4.28"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php84-pdo",
-            "version": "8.4.27_2"
+            "version": "8.4.28"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php84-pdo_sqlite",
-            "version": "8.4.27_2"
+            "version": "8.4.28"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php84-session",
-            "version": "8.4.27_2"
+            "version": "8.4.28"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php84-simplexml",
-            "version": "8.4.27_2"
+            "version": "8.4.28"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php84-sqlite3",
-            "version": "8.4.27_2"
+            "version": "8.4.28"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php84-xml",
-            "version": "8.4.27_2"
+            "version": "8.4.28"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php84-xmlwriter",
-            "version": "8.4.27_2"
+            "version": "8.4.28"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php84-zip",
-            "version": "8.4.27_2"
+            "version": "8.4.28"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php84-zlib",
-            "version": "8.4.27_2"
+            "version": "8.4.28"
           },
           {
             "licenses": [
