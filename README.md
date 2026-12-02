@@ -18,12 +18,8 @@ HTPC/Homelab Services Organizer on FreeBSD.
 | **Source** | [https://github.com/causefx/Organizr](https://github.com/causefx/Organizr) |
 | **Website** | [https://organizr.app/](https://organizr.app/) |
 
-## Version Tags
-| Tag | Description | Best For |
-| :--- | :--- | :--- |
-| `latest` | **Upstream Binary**. Built from official release. | Most users — recommended. |
-
 ## Prerequisites
+
 Before deploying, ensure your host environment is ready. See the [Quick Start Guide](https://daemonless.io/guides/quick-start) for host setup instructions.
 
 ## Deployment
@@ -108,6 +104,14 @@ Save the files above, then run `appjail-director up`.
 >
 > To avoid exposing ports, just remove the `expose` option in your `appjail-director.yml` or from your command-line arguments.
 
+### Fjord
+
+Install and manage **Organizr** on FreeBSD with [fjord](https://fjord.daemonless.io):
+
+```bash
+fjord install organizr
+```
+
 ### Bastille
 
 > [!WARNING]
@@ -152,6 +156,11 @@ Open `http://<server>:80` from another machine (the server's own browser can't u
 | Port | Protocol | Description |
 |------|----------|-------------|
 | `80` | TCP | Web UI |
+
+## Version Tags
+| Tag | Description | Best For |
+| :--- | :--- | :--- |
+| `latest` | **Upstream Binary**. Built from official release. | Most users — recommended. |
 
 **Architectures:** amd64
 **User:** `bsd` (UID/GID via PUID/PGID, defaults to 1000:1000)
