@@ -42,11 +42,13 @@ LABEL org.opencontainers.image.title="{{ title }}" \
 # Install PHP, git, and required extensions
 # Note: openssl is built into base php84 package
 # Note: umask 022 ensures directories are created with correct permissions
-RUN umask 022 && pkg update && \
+RUN umask 022 && \
+    pkg-slim enable && \
+    pkg update && \
     pkg install -y \
     ${PACKAGES} && \
     pkg clean -ay && \
-    rm -rf /var/cache/pkg/* /var/db/pkg/repos/* && \
+    rm -rf /var/cache/pkg/* /var/db/pkg/repos/* /var/db/pkg/repo-*.sqlite && \
     mkdir -p /app
 
 # Pre-clone Organizr at build time (runtime can update if network available)
