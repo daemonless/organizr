@@ -3,7 +3,7 @@ name: organizr
 x-daemonless:
   title: "Organizr"
   icon: ":material-view-dashboard:"
-  category: "Utilities"
+  category: "Productivity & Docs"
   description: "HTPC/Homelab Services Organizer on FreeBSD."
   upstream_url: "https://github.com/causefx/Organizr"
   web_url: "https://organizr.app/"
